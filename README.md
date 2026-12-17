@@ -29,4 +29,3 @@ Enable Netlify Forms to receive contact submissions. The hidden static form in `
 - `src/App.jsx`: routing, scroll behavior and reveal effects.
 - `public/resume.pdf`: downloadable resume.
 
-The credit-risk cover is a project data visualization, not a screenshot of the live dashboard. The student performance and NGOConnect images are the original screenshots.
