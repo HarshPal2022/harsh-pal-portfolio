@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+
+  --color-ink-950: #0a0a0a;
+  --color-ink-900: #111311;
+  --color-ink-800: #181b19;
+  --color-ink-700: #242724;
+  --color-ink-600: #3a3d3a;
+  --color-ink-500: #5c5f5b;
+  --color-ink-400: #8a8d89;
+  --color-ink-300: #a9aca6;
+  --color-ink-200: #d4d6d2;
+  --color-ink-50: #f7f8f6;
+
+  --color-accent-light: #0f766e;
+  --color-accent-DEFAULT: #14b8a6;
+  --color-accent-dark: #5eead4;
+  --color-accent-lime: #a3e635;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-50 font-sans antialiased transition-colors duration-300;
+}
+
+::selection {
+  @apply bg-accent-DEFAULT/30 text-ink-900 dark:text-white;
+}
+
+.section {
+  @apply max-w-5xl mx-auto px-5 sm:px-6 py-7 md:py-9;
+}
+
+.section-divider {
+  @apply border-t border-ink-200 dark:border-ink-800;
+}
+
+.h2 {
+  @apply font-display text-2xl md:text-3xl font-semibold tracking-tight;
+}
+
+.eyebrow {
+  @apply font-mono text-xs tracking-widest text-accent-light dark:text-accent-dark uppercase;
+}
+
+.tag {
+  @apply inline-block text-xs font-medium px-2.5 py-1 rounded-full bg-ink-50 text-ink-700 dark:bg-ink-800 dark:text-ink-200 border border-ink-200 dark:border-ink-700;
+}
+
+.card {
+  @apply rounded-xl border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 transition-colors duration-300;
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-lg bg-accent-light dark:bg-accent-dark text-white dark:text-ink-950 px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center gap-2 rounded-lg border border-ink-300 dark:border-ink-600 px-5 py-2.5 text-sm font-medium hover:border-accent-light dark:hover:border-accent-dark transition-colors;
+}
+
+.underline-hover {
+  position: relative;
+}
+.underline-hover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+.underline-hover:hover::after {
+  width: 100%;
+}
+
+.glow-card {
+  @apply relative transition-all duration-300;
+}
+.glow-card:hover {
+  @apply -translate-y-1 shadow-lg border-accent-light dark:border-accent-dark;
+}
+html.dark .glow-card:hover {
+  box-shadow: 0 8px 30px -8px rgba(94, 234, 212, 0.25);
+}
+
+[data-reveal].will-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal].will-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].will-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(3%, -4%) scale(1.05); }
+  66% { transform: translate(-3%, 3%) scale(0.97); }
+}
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.35;
+  animation: drift 16s ease-in-out infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 26s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .skills-marquee { display: none; }
+}
+
+.section-heading {
+  @apply flex flex-wrap items-baseline justify-between gap-3 mb-5;
+}
+.skill-tags .tag, .skill-tag {
+  @apply text-sm px-3 py-1.5;
+}
+#skills .h2 {
+  @apply text-3xl md:text-4xl;
+}
+#root {
+  @apply min-h-screen flex flex-col;
+}
+main {
+  @apply flex-1;
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 4px;
+}
+html.dark :focus-visible {
+  outline-color: var(--color-accent-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
